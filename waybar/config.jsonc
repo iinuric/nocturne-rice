@@ -12,7 +12,9 @@
   "modules-right": ["pulseaudio", "network", "battery", "tray"],
 
   "custom/identity": {
-    "format": "iinuric",
+    "exec": "echo iinuric",
+    "interval": "once",
+    "format": "{}",
     "tooltip": false
   },
 
