@@ -7,22 +7,23 @@ Nocturne uses a restrained midnight palette, elegant typography, and a clean, mi
 ## Design
 
 - Near-black, midnight blue, and muted silver
-- Hyprland (Lua configuration)
-- Waybar, Kitty, and Dunst
-- Planned: Hyprlock, Hypridle, wallpapers, and helper scripts
+- Hyprland 0.57+ Lua theme layer
+- Waybar, Kitty, Dunst, and Hyprlock
+- Optional wallpapers and helper scripts (not bundled)
 
 ## Repository layout
 
-- `hypr/` — Hyprland, Hyprlock, and Hypridle
+- `hypr/hyprland.lua` — Hyprland theme fragment for Lua-based releases
+- `hypr/hyprlock.conf` — lock-screen styling
 - `waybar/` — Waybar configuration and styling
 - `kitty/` — Kitty terminal configuration
 - `dunst/` — notification styling
-- `wallpapers/` and `assets/` — visual assets
-- `scripts/` — helper scripts
+- `wallpapers/` and `assets/` — optional user-supplied visual assets
+- `scripts/` — optional helper scripts
 
 ## Current status
 
-Initial Waybar, Kitty, and Dunst styling is included. The installer backs up files before replacing them and does not install packages. Hyprland is intentionally left untouched until the current Lua configuration is reviewed.
+Waybar, Kitty, Dunst, Hyprland theme, and Hyprlock configurations are included. The installer backs up files before replacing them and does not install packages or modify your Hyprland configuration.
 
 ## Install
 
@@ -33,11 +34,11 @@ chmod +x install.sh
 ./install.sh
 ```
 
-It copies only the included Waybar, Kitty, and Dunst configurations. It does not change Hyprland.
+It copies only the included Waybar, Kitty, and Dunst configurations. For Hyprland, merge `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`; do not replace your full config with this theme fragment. Copy `hypr/hyprlock.conf` to `~/.config/hypr/hyprlock.conf` if you use Hyprlock.
 
 ## Requirements
 
-Arch Linux and the relevant applications. Inter and a Nerd Font are recommended for the intended typography and icons.
+Arch Linux and the relevant applications: Hyprland 0.57+, Waybar, Kitty, Dunst, and Hyprlock. Inter and a Nerd Font are recommended. Optional click actions may need applications such as `pavucontrol`.
 
 ## License
 
