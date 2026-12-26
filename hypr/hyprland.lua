@@ -2,12 +2,12 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- This is a theme fragment, not a complete replacement config.
 
--- Follow Zei's automatic monitor scaling approach.
+-- Fixed 1.0 scaling, tested on the 1920x1080 eDP-1 display.
 hl.monitor({
     output = "eDP-1",
     mode = "preferred",
     position = "auto",
-    scale = "auto",
+    scale = 1,
 })
 
 hl.config({
