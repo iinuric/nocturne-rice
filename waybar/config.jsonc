@@ -7,9 +7,14 @@
   "margin-left": 12,
   "margin-right": 12,
 
-  "modules-left": ["custom/sigil", "hyprland/workspaces", "hyprland/window"],
+  "modules-left": ["custom/identity", "custom/sigil", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": ["pulseaudio", "network", "battery", "tray"],
+
+  "custom/identity": {
+    "format": "iinuric",
+    "tooltip": false
+  },
 
   "custom/sigil": {
     "exec": "bash $HOME/.config/waybar/scripts/nocturne-star.sh",
