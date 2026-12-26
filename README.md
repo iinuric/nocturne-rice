@@ -2,50 +2,43 @@
 
 A dark, gothic Hyprland rice for Arch Linux.
 
-Nocturne is a personal desktop configuration project built around a restrained midnight palette, elegant typography, and a clean, minimal workflow.
+Nocturne uses a restrained midnight palette, elegant typography, and a clean, minimal workflow.
 
-## Design direction
+## Design
 
-- **Palette:** near-black, midnight blue, and muted silver
-- **Desktop:** Hyprland (Lua configuration)
-- **Bar:** Waybar
-- **Terminal:** Kitty
-- **Notifications:** Dunst
-- **Lock screen:** Hyprlock
-- **Idle management:** Hypridle
-
-The goal is a cohesive desktop without unnecessary packages or background services.
+- Near-black, midnight blue, and muted silver
+- Hyprland (Lua configuration)
+- Waybar, Kitty, and Dunst
+- Planned: Hyprlock, Hypridle, wallpapers, and helper scripts
 
 ## Repository layout
 
-```text
-nocturne-rice/
-├── hypr/          # Hyprland, Hyprlock, and Hypridle configuration
-├── waybar/        # Waybar configuration and styling
-├── kitty/         # Kitty terminal configuration
-├── dunst/         # Notification styling
-├── wallpapers/    # Desktop wallpapers
-├── assets/        # Fonts, icons, and visual assets
-├── scripts/       # Small helper scripts
-├── install.sh     # Safe installer (backs up existing files)
-├── LICENSE
-└── README.md
+- `hypr/` — Hyprland, Hyprlock, and Hypridle
+- `waybar/` — Waybar configuration and styling
+- `kitty/` — Kitty terminal configuration
+- `dunst/` — notification styling
+- `wallpapers/` and `assets/` — visual assets
+- `scripts/` — helper scripts
+
+## Current status
+
+Initial Waybar, Kitty, and Dunst styling is included. The installer backs up files before replacing them and does not install packages. Hyprland is intentionally left untouched until the current Lua configuration is reviewed.
+
+## Install
+
+Review the script, then run:
+
+```bash
+chmod +x install.sh
+./install.sh
 ```
 
-## Status
+It copies only the included Waybar, Kitty, and Dunst configurations. It does not change Hyprland.
 
-Early development. Configurations will be added and tested incrementally on Arch Linux.
+## Requirements
 
-## Installation
-
-The installer will be documented here once the initial configuration has been tested. Do not run an installer from an unreviewed branch.
-
-## Notes
-
-- Existing user configuration should be backed up before changes.
-- Optional components should remain optional.
-- No package should be installed unless it is needed by the selected setup.
+Arch Linux and the relevant applications. Inter and a Nerd Font are recommended for the intended typography and icons.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,46 @@
+[global]
+    monitor = 0
+    follow = mouse
+    width = 340
+    height = 180
+    origin = top-right
+    offset = 14x44
+    notification_limit = 5
+    progress_bar = true
+    separator_height = 1
+    padding = 12
+    horizontal_padding = 14
+    frame_width = 1
+    frame_color = "#526987"
+    separator_color = "#303d54"
+    font = Inter 10
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    word_wrap = yes
+    stack_duplicates = true
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    sticky_history = yes
+    history_length = 20
+    corner_radius = 8
+    mouse_left_click = close_current
+    mouse_middle_click = do_action
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#101725"
+    foreground = "#b8c4d8"
+    timeout = 4
+
+[urgency_normal]
+    background = "#121b2b"
+    foreground = "#d2dbea"
+    timeout = 6
+
+[urgency_critical]
+    background = "#241923"
+    foreground = "#f0cbd2"
+    frame_color = "#bd7f8c"
+    timeout = 0
