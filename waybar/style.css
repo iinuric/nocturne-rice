@@ -1,11 +1,54 @@
-* { font-family: "Inter", "Symbols Nerd Font"; font-size: 12px; min-height: 0; }
-window#waybar { background: rgba(8,11,20,0.94); color: #c8d0df; border-bottom: 1px solid rgba(126,151,190,0.22); }
-#workspaces,#window,#clock,#pulseaudio,#network,#battery,#tray { margin: 5px 3px; padding: 0 10px; border: 1px solid rgba(126,151,190,0.16); border-radius: 7px; background: rgba(20,27,43,0.88); }
-#workspaces button { color: #7f8da8; padding: 0 7px; border-radius: 5px; }
+/* NOCTURNE — midnight blue / silver animated Waybar */
+* {
+  font-family: "Inter", "Noto Sans Symbols 2", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #c8d0df;
+}
+
+.modules-left, .modules-center, .modules-right {
+  background: rgba(8,11,20,0.96);
+  border: 1px solid rgba(126,151,190,0.22);
+  border-radius: 10px;
+  padding: 0 8px;
+  margin: 5px 3px;
+}
+
+#custom-sigil {
+  color: #a9c2ec;
+  font-size: 19px;
+  padding: 0 10px 0 5px;
+  margin-right: 3px;
+  border-right: 1px solid rgba(126,151,190,0.28);
+}
+
+#workspaces button {
+  color: #7f8da8;
+  background: transparent;
+  padding: 0 8px;
+  margin: 5px 2px;
+  border-radius: 6px;
+  transition: background 180ms ease, color 180ms ease;
+}
 #workspaces button.active { color: #e3eaf6; background: #263653; border-bottom: 2px solid #91a9d0; }
-#workspaces button:hover { background: #303f5b; }
-#clock { color: #dce5f4; }
-#pulseaudio,#network,#battery { color: #aebed8; }
+#workspaces button:hover { color: #f1f5fc; background: #303f5b; box-shadow: none; }
+
+#window { color: #8f9db5; }
+#clock { color: #dce5f4; padding: 0 15px; }
+#pulseaudio, #network, #battery, #tray { color: #aebed8; padding: 0 8px; }
 #battery.warning { color: #d8bd83; }
 #battery.critical { color: #d98591; }
-#window { color: #8f9db5; }
+#pulseaudio.muted { color: #75839b; }
+
+tooltip {
+  background: #0b1020;
+  color: #dce5f4;
+  border: 1px solid #718bb5;
+  border-radius: 8px;
+}
+tooltip label { color: #dce5f4; }
