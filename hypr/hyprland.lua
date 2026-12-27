@@ -2,9 +2,9 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- This is a theme fragment, not a complete replacement config.
 
--- Fixed 1.0 scaling, tested on the 1920x1080 eDP-1 display.
+-- Fixed 1.0 scaling on every monitor.
 hl.monitor({
-    output = "eDP-1",
+    output = "",
     mode = "preferred",
     position = "auto",
     scale = 1,
