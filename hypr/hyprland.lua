@@ -107,7 +107,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
 
--- Extra 0.57.0 Lua-native shortcuts
+-- Extra 0.57.2 Lua-native shortcuts
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
 hl.bind("SUPER + TAB", hl.dsp.window.cycle_next(), { description = "Focus next window" })
 
