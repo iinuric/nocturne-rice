@@ -21,7 +21,8 @@ Nocturne uses a restrained midnight palette, elegant typography, and a clean, mi
 
 ## Repository layout
 
-- `hypr/hyprland.lua` — Hyprland theme fragment for Lua-based releases
+- `hypr/hyprland.lua` — Hyprland 0.57.2 theme fragment and module loader
+- `hypr/keybindings.lua` — separate, active Hyprland 0.57.2 keybindings
 - `hypr/hyprlock.conf` — lock-screen styling
 - `waybar/` — Waybar configuration, styling, and animated emblem script
 - `kitty/` — Kitty terminal configuration
@@ -41,10 +42,10 @@ Waybar, its CPU-aware animated star, Kitty, Dunst, Hyprland theme, Hyprlock, Cav
 | Shortcut | Action |
 |---|---|
 | Super + Enter | Kitty terminal |
-| Super + D / Space | Wofi application launcher |
-| Super + E / O | Dolphin file manager |
+| Super + D | Fuzzel application launcher |
+| Super + E | Dolphin file manager |
 | Super + B | Brave browser (Flatpak) |
-| Super + Q / C | Close focused window |
+| Super + Q | Close focused window |
 | Super + F | Toggle fullscreen |
 | Super + V | Toggle floating |
 | Super + P | Toggle pseudo-tile |
@@ -54,7 +55,6 @@ Waybar, its CPU-aware animated star, Kitty, Dunst, Hyprland theme, Hyprlock, Cav
 | Super + Shift + 1–0 | Move window to workspaces 1–10 |
 | Super + S / Shift + S | Toggle / move window to special workspace |
 | Super + L | Lock screen |
-| Super + Tab | Focus next window |
 | Super + M | Exit Hyprland |
 
 Laptop volume, microphone mute, brightness, media, and mouse-drag/resize bindings are also included. Optional actions require their corresponding utilities.
@@ -87,7 +87,7 @@ cp fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
 
 The Fish file is a complete theme-oriented config, so merge it with any personal functions or settings you already have rather than blindly overwriting them. Cava's supplied configuration uses PulseAudio-compatible input and the ncurses terminal output.
 
-For Hyprland, merge `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`; do not replace your full config with this theme fragment. Copy `hypr/hyprlock.conf` to `~/.config/hypr/hyprlock.conf` if you use Hyprlock.
+For Hyprland, copy `hypr/keybindings.lua` to `~/.config/hypr/keybindings.lua` and merge the theme settings from `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`. The Lua file ends with `require("keybindings")`, which loads the separate keybinding module. Remove or disable older duplicate binds in your main config. Do not replace your full config with this theme fragment. Copy `hypr/hyprlock.conf` to `~/.config/hypr/hyprlock.conf` if you use Hyprlock.
 
 ## Animated Waybar emblem
 
