@@ -2,7 +2,7 @@
 
 ## Hyprland compatibility
 
-This rice targets **Hyprland 0.57.0** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.0.
+This rice targets **Hyprland 0.57.2** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.2.
 
 A dark, gothic Hyprland rice for Arch Linux.
 
@@ -35,6 +35,29 @@ Nocturne uses a restrained midnight palette, elegant typography, and a clean, mi
 ## Current status
 
 Waybar, its CPU-aware animated star, Kitty, Dunst, Hyprland theme, Hyprlock, Cava, GTK preferences, Fish colors, and Fuzzel configuration are included. The installer backs up files before replacing them and does not install packages or modify your Hyprland configuration.
+
+## Keybindings
+
+| Shortcut | Action |
+|---|---|
+| Super + Enter | Kitty terminal |
+| Super + D / Space | Wofi application launcher |
+| Super + E / O | Dolphin file manager |
+| Super + B | Brave browser (Flatpak) |
+| Super + Q / C | Close focused window |
+| Super + F | Toggle fullscreen |
+| Super + V | Toggle floating |
+| Super + P | Toggle pseudo-tile |
+| Super + J | Toggle split |
+| Super + Arrow keys | Move focus |
+| Super + 1–0 | Switch workspaces 1–10 |
+| Super + Shift + 1–0 | Move window to workspaces 1–10 |
+| Super + S / Shift + S | Toggle / move window to special workspace |
+| Super + L | Lock screen |
+| Super + Tab | Focus next window |
+| Super + M | Exit Hyprland |
+
+Laptop volume, microphone mute, brightness, media, and mouse-drag/resize bindings are also included. Optional actions require their corresponding utilities.
 
 ## Install
 
