@@ -6,7 +6,7 @@
 local mainMod = "SUPER"
 
 -- APPLICATIONS
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty"), { description = "Open terminal" })
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"), { description = "Open terminal" })
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("fuzzel"), { description = "Open application launcher" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"), { description = "Open file manager" })
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"), { description = "Open Brave browser" })
@@ -21,10 +21,10 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch exit"), { descripti
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
 
 -- FOCUS
-hl.bind(mainMod .. " + LEFT", hl.dsp.focus({ direction = "left" }), { description = "Focus left" })
-hl.bind(mainMod .. " + RIGHT", hl.dsp.focus({ direction = "right" }), { description = "Focus right" })
-hl.bind(mainMod .. " + UP", hl.dsp.focus({ direction = "up" }), { description = "Focus up" })
-hl.bind(mainMod .. " + DOWN", hl.dsp.focus({ direction = "down" }), { description = "Focus down" })
+hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }), { description = "Focus left" })
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }), { description = "Focus right" })
+hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }), { description = "Focus up" })
+hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }), { description = "Focus down" })
 
 -- WORKSPACES 1-10 (0 selects workspace 10)
 for i = 1, 10 do
@@ -76,6 +76,6 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
 -- SCREENSHOT (requires grim, slurp, and wl-clipboard)
-hl.bind("PRINT", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"), {
+hl.bind("Print", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"), {
     description = "Select an area and copy screenshot"
 })
