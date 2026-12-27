@@ -1,4 +1,4 @@
--- NOCTURNE — Hyprland 0.57.0 Lua theme layer
+-- NOCTURNE — Hyprland 0.57.2 Lua theme layer
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- This is a theme fragment, not a complete replacement config.
 
@@ -45,7 +45,7 @@ hl.config({
     },
 })
 
--- Core keyboard shortcuts (Hyprland 0.57.0 Lua API).
+-- Core keyboard shortcuts (Hyprland 0.57.2 Lua API).
 -- Super+Enter: terminal | Super+D: application launcher
 -- Super+Q: close focused window | Super+F: toggle fullscreen
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
