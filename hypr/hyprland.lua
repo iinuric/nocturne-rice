@@ -1,4 +1,4 @@
--- NOCTURNE — Hyprland 0.57+ Lua theme layer
+-- NOCTURNE — Hyprland 0.57.0 Lua theme layer
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- This is a theme fragment, not a complete replacement config.
 
@@ -45,7 +45,7 @@ hl.config({
     },
 })
 
--- Core keyboard shortcuts (Hyprland 0.57 Lua API).
+-- Core keyboard shortcuts (Hyprland 0.57.0 Lua API).
 -- Super+Enter: terminal | Super+D: application launcher
 -- Super+Q: close focused window | Super+F: toggle fullscreen
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
@@ -77,34 +77,17 @@ hl.bind("SUPER + UP", hl.dsp.exec_cmd("hyprctl dispatch movefocus u"))
 hl.bind("SUPER + DOWN", hl.dsp.exec_cmd("hyprctl dispatch movefocus d"))
 
 -- Workspaces 1-10
-hl.bind("SUPER + 1", hl.dsp.exec_cmd("hyprctl dispatch workspace 1"))
-hl.bind("SUPER + 2", hl.dsp.exec_cmd("hyprctl dispatch workspace 2"))
-hl.bind("SUPER + 3", hl.dsp.exec_cmd("hyprctl dispatch workspace 3"))
-hl.bind("SUPER + 4", hl.dsp.exec_cmd("hyprctl dispatch workspace 4"))
-hl.bind("SUPER + 5", hl.dsp.exec_cmd("hyprctl dispatch workspace 5"))
-hl.bind("SUPER + 6", hl.dsp.exec_cmd("hyprctl dispatch workspace 6"))
-hl.bind("SUPER + 7", hl.dsp.exec_cmd("hyprctl dispatch workspace 7"))
-hl.bind("SUPER + 8", hl.dsp.exec_cmd("hyprctl dispatch workspace 8"))
-hl.bind("SUPER + 9", hl.dsp.exec_cmd("hyprctl dispatch workspace 9"))
-hl.bind("SUPER + 0", hl.dsp.exec_cmd("hyprctl dispatch workspace 10"))
-
--- Move the focused window to workspaces 1-10
-hl.bind("SUPER + SHIFT + 1", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 1"))
-hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 2"))
-hl.bind("SUPER + SHIFT + 3", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 3"))
-hl.bind("SUPER + SHIFT + 4", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 4"))
-hl.bind("SUPER + SHIFT + 5", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 5"))
-hl.bind("SUPER + SHIFT + 6", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 6"))
-hl.bind("SUPER + SHIFT + 7", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 7"))
-hl.bind("SUPER + SHIFT + 8", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 8"))
-hl.bind("SUPER + SHIFT + 9", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 9"))
-hl.bind("SUPER + SHIFT + 0", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 10"))
+for i = 1, 10 do
+    local key = tostring(i % 10)
+    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
 
 -- Special workspace and workspace scrolling
-hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace magic"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace special:magic"))
-hl.bind("SUPER + mouse_down", hl.dsp.exec_cmd("hyprctl dispatch workspace e+1"))
-hl.bind("SUPER + mouse_up", hl.dsp.exec_cmd("hyprctl dispatch workspace e-1"))
+hl.bind("SUPER + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Mouse window movement / resizing
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
@@ -123,6 +106,10 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+
+-- Extra 0.57.0 Lua-native shortcuts
+hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
+hl.bind("SUPER + TAB", hl.dsp.window.cycle_next(), { description = "Focus next window" })
 
 -- Zei source config also mapped Super+quote to the browser.
 hl.bind("SUPER + quotedbl", hl.dsp.exec_cmd("flatpak run com.brave.Browser"))
