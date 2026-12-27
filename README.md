@@ -1,5 +1,9 @@
 # Nocturne
 
+## Hyprland compatibility
+
+This rice targets **Hyprland 0.57.0** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.0.
+
 A dark, gothic Hyprland rice for Arch Linux.
 
 Nocturne uses a restrained midnight palette, elegant typography, and a clean, minimal workflow.
